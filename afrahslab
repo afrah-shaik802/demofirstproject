@@ -1,0 +1,157 @@
+# Lab 6: Cloning a Remote GitHub Repository
+*Aim:* To clone a remote GitHub repository to the local machine and inspect its remote configuration using git remote -v.
+*Procedure:*
+*STEP 1:* Create a new folder on the Desktop.
+*STEP 2:* Open the folder, type cmd in the address bar and press Enter.
+*STEP 3:* Open GitHub in Google Chrome and navigate to any repository.
+*STEP 4:* Click on the *Code* button and copy the HTTPS URL.
+*STEP 5:* Execute the following command in Command Prompt:
+git clone https://github.com/username/repository-name.git (mention your link)
+*STEP 6:* Check the Desktop folder. A new folder with the cloned repository name will be created automatically.
+*STEP 7:* Navigate to the cloned repository using:
+cd repository-name (mention your cloned folder name)
+*STEP 8:* Check the repository status:
+git status
+*STEP 9:* Display the remote repository configuration:
+git remote -v
+*STEP 10:* Display the files and folders in the current directory:
+dir
+
+
+
+LAB 8: Resolving Merge Conflicts Aim: To make conflicting changes to the same file on two different branches, merge the branches, and resolve the resulting merge conflict. 
+STEP 1: Create a folder on Desktop named lab8. Open the folder. 
+STEP 2: Type cmd in the address bar and press Enter. 
+STEP 3: Initialize the Git repository and create the main branch: None 
+git init 
+git branch -M main 
+STEP 4: Create a file named message.txt using Notepad, enter Original message, and save it. 
+notepad message.txt 
+git add message.txt 
+git commit -m "Added message file" 
+STEP 5: Create and switch to a new branch named feature-branch: None 
+git checkout -b feature-branch 
+STEP 6: Open message.txt, replace its content with Message modified in feature branch, save it, 
+and commit the changes: None 
+notepad message.txt 
+git add message.txt 
+git commit -m "Modified message in feature branch" 
+STEP 7: Switch to the main branch, open message.txt, replace its content with Message modified in main branch, save it,
+and commit the changes: None 
+git checkout main 
+notepad message.txt 
+git add message.txt 
+git commit -m "Modified message in main branch" 
+STEP 8: Merge the feature branch into main to generate a merge conflict: None 
+git merge feature-branch 
+STEP 9: Open message.txt, remove the conflict markers, and resolve the conflict by keeping the following content. Save the file. 
+None Message modified in both branches None 
+notepad message.txt 
+git add message.txt 
+git commit -m "Resolved merge conflict" 
+STEP 10: Verify the repository status and commit history: None 
+git status 
+git log --oneline --graph --all 
+
+
+
+LAB 9: Git Tags and Releases Aim: To create a lightweight Git tag named v1.0 for a commit in the local repository and push the tag to GitHub. 
+STEP 1: Create a folder on Desktop named lab9. Open the folder. 
+STEP 2: Type cmd in the address bar and press Enter. 
+STEP 3: Initialize the Git repository and create the main branch: None 
+git init git branch -M main 
+STEP 4: Create a file named message.txt using Notepad, enter My first Git release, and save it. None 
+notepad message.txt 
+git add message.txt 
+git commit -m "Created first version" 
+STEP 5: Display the commit history and create a lightweight tag named v1.0: None 
+git log --oneline git tag v1.0 
+STEP 6: List all tags and display the details of the v1.0 tag: None 
+git tag git show v1.0 
+STEP 7: Open GitHub, create a new repository named lab9, and copy its HTTPS URL. 
+STEP 8: Connect the local repository to GitHub and push the main branch: None 
+git remote add origin https://github.com/USERNAME/lab9.git 
+git push -u origin main Replace USERNAME with your GitHub username. 
+STEP 9: Push the v1.0 tag to GitHub: None git push origin v1.0 
+STEP 10: Verify the repository status and check the v1.0 tag under the Tags section on GitHub: None 
+git status  
+
+
+
+LAB 10: Git Cherry-Pick, Reset and Revert 
+Aim: To cherry-pick a commit from one branch onto another, reset a commit, and revert a commit while observing the difference between reset and revert.
+
+
+Part A: Cherry-Pick a Commit 
+STEP 1: Create a folder on Desktop named lab10.
+Open the folder. 
+STEP 2: Type cmd in the address bar and press Enter. 
+STEP 3: Initialize the Git repository and create the main branch: None 
+git init 
+git branch -M main 
+STEP 4: Create a file named message.txt using Notepad, enter This is the original message. and save it. None 
+notepad message.txt 
+git add message.txt 
+git commit -m "Initial commit" 
+STEP 5: Create a new branch named feature-branch: None 
+git checkout -b feature-branch 
+STEP 6: Create a file named feature.txt using Notepad, enter This is a feature branch file. and save it. None 
+notepad feature.txt 
+git add feature.txt 
+git commit -m "Added feature file" 
+STEP 7: Display the commit history and note the commit ID of Added feature file: None 
+git log --oneline 
+STEP 8: Switch to the main branch and cherry-pick the selected commit: None 
+git checkout main 
+git cherry-pick COMMIT-ID 
+Replace COMMIT-ID with the actual commit ID noted in Step 7. 
+STEP 9: Verify the cherry-pick operation: None 
+git log --oneline 
+dir 
+Verify that feature.txt is present in the main branch. 
+Result: Successfully applied a specific commit from feature-branch to main using git cherry-pick.
+
+
+Part B: Reset a Commit 
+STEP 1: Create a new branch named reset-branch: None 
+git checkout -b reset-branch 
+STEP 2: Create a file named file1.txt using Notepad, enter This is the first commit. and save it. None 
+notepad file1.txt 
+git add file1.txt 
+git commit -m "First commit for reset" 
+STEP 3: Create another file named file2.txt using Notepad, enter This is the second commit. and save it. None 
+notepad file2.txt 
+git add file2.txt 
+git commit -m "Second commit for reset" 
+STEP 4: Display the commit history: None 
+git log --oneline 
+STEP 5: Reset the latest commit: None 
+git reset --hard HEAD~1 
+This moves the branch back by one commit and discards the changes introduced by the latest commit. 
+STEP 6: Verify the reset operation: None 
+git log --oneline 
+dir
+Observe that file2.txt and its corresponding commit are no longer present in the current branch. 
+Result: Successfully removed the latest commit from the current branch history using git reset --hard. 
+
+
+Part C: Revert a Commit 
+STEP 1: Switch to the main branch and create a new branch named revert-branch: None 
+git checkout main 
+git checkout -b revert-branch 
+STEP 2: Create a file named revert.txt using Notepad, enter This is the first version of the file. and save it. None 
+notepad revert.txt 
+git add revert.txt 
+git commit -m "Added first version" 
+STEP 3: Open revert.txt using Notepad, replace the existing content with This is the updated version of the file. and save it. None 
+notepad revert.txt 
+git add revert.txt 
+git commit -m "Updated revert file" 
+STEP 4: Display the commit history: None 
+git log --oneline 
+STEP 5: Revert the latest commit: None 
+git revert HEAD --no-edit 
+This creates a new commit that reverses the changes introduced by the latest commit. 
+STEP 6: Verify the revert operation: None 
+git log --oneline 
+notepad revert.txt
